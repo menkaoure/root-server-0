@@ -1,0 +1,21 @@
+network:
+  version: 2
+  ethernets:
+    eth0:
+      match:
+        macaddress: "bc:24:11:1a:0e:66"
+      addresses:
+        - 10.10.10.4/24
+    ens19:
+      match:
+        macaddress: "bc:24:11:36:b7:e2"
+      addresses:
+        - 159.195.88.97/32
+      routes:
+        - to: 0.0.0.0/0
+          via: 152.53.181.88
+          on-link: true
+      nameservers:
+        addresses:
+          - 1.1.1.1
+          - 8.8.8.8

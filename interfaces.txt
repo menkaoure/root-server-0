@@ -1,0 +1,35 @@
+auto lo
+iface lo inet loopback
+
+auto nic0
+iface nic0 inet static
+	address 152.53.181.88/22
+	gateway 152.53.180.1
+
+auto vmbr0
+iface vmbr0 inet manual
+	bridge-ports none
+	bridge-stp off
+	bridge-fd 0
+
+auto vmbr1
+iface vmbr1 inet manual
+	bridge-ports none
+	bridge-stp off
+	bridge-fd 0
+
+	post-up ip route add 159.195.88.97 dev vmbr1
+	post-down ip route del 159.195.88.97 dev vmbr1
+        # post-down ip route show 159.195.88.97 dev vmbr1 >/dev/null 2>&1 && ip route del
+
+auto vmbr2
+iface vmbr2 inet static
+	address 10.10.10.1/24
+	bridge-ports none
+	bridge-stp off
+	bridge-fd 0
+
+        post-up   echo 1 > /proc/sys/net/ipv4/ip_forward
+	post-up   iptables -t nat -A POSTROUTING -s '10.10.10.0/24' -o nic0 -j MASQUERADE
+	post-down iptables -t nat -D POSTROUTING -s '10.10.10.0/24' -o nic0 -j MASQUERADE
+source /etc/network/interfaces.d/*
